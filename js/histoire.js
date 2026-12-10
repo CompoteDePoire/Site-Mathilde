@@ -1,3 +1,147 @@
+/* ==========================================================
+   VERSION MOBILE de "Notre histoire"
+   - Ne s'active que sur petit écran (<= 780px)
+   - Transforme chaque souvenir en carte "Aperçu du souvenir"
+   - Le texte + la galerie apparaissent dans la même carte
+   - Utilise des photos allégées (assets/images/m/) pour aller vite
+   ========================================================== */
+(function () {
+    const ecranMobile = window.matchMedia("(max-width: 780px)");
+    // Si on change de taille d'écran (ex: mode téléphone du navigateur), on recharge la page
+    ecranMobile.addEventListener("change", () => location.reload());
+    if (!ecranMobile.matches) return;
+    if (!document.querySelector(".souvenir-titre")) return;
+
+    document.documentElement.classList.add("mobile-cartes");
+
+    /* ---- Réglages de chaque carte : à modifier comme tu veux ---- */
+    // cover = photo de couverture, teaser = petite phrase, pos = cadrage de la photo
+    const CARTES = {
+        rencontre:     { cover: "jura1.jpg",       teaser: "Là où tout a commencé…",                   pos: "center" },
+        dijon:         { cover: "premiere3.jpg",   teaser: "Le début de notre histoire",               pos: "center 15%" },
+        chateau:       { cover: "chateau5.jpg",    teaser: "Quelle balade n'empêche",                  pos: "center 30%" },
+        concert:       { cover: "concert1.jpg",    teaser: "Le magnifique concert",                    pos: "center 30%" },
+        europapark:    { cover: "europa2.jpg",     teaser: "Le fun… et la mort absolue",              pos: "center 30%" },
+        anniversaires: { cover: "anniv1.jpg",      teaser: "Le 10 mai, c'est toi",                   pos: "center 25%" },
+        photo:         { cover: "photo3.jpg",      teaser: "Celle qu'on a tant galéré à prendre x)",   pos: "center" },
+        quotidien:     { cover: "BK1.jpg",         teaser: "Nos petits moments de tous les jours",     pos: "center 10%" },
+        selfies:       { cover: "selfie3.jpg",     teaser: "Tes sourires, ton visage, ta beauté",      pos: "center" },
+        preferer:      { cover: "magnifique2.jpg", teaser: "Celles que je garde au fond du cœur.",     pos: "center" }
+    };
+
+    /* ---- Photos allégées ---- */
+    const EN_PNG = ["jura2", "repo1", "repo2"];
+    function versionLegere(src) {
+        const m = src.match(/assets\/images\/([^\/?#]+)\.(jpe?g|png|webp|gif)(?:[?#].*)?$/i);
+        if (!m) return src;
+        const ext = EN_PNG.includes(m[1]) ? "png" : "jpg";
+        return src.replace(m[0], "assets/images/m/" + m[1] + "." + ext);
+    }
+    document.querySelectorAll(".souvenir-media img").forEach((img) => {
+        const original = img.getAttribute("src");
+        img.setAttribute("loading", "lazy");
+        img.onerror = () => { img.onerror = null; img.src = original; };
+        img.src = versionLegere(original);
+    });
+
+    /* ---- Vidéos : on ne charge qu'à l'ouverture de la carte ---- */
+    document.querySelectorAll(".souvenir-media iframe").forEach((f) => {
+        f.dataset.src = f.getAttribute("src");
+        f.removeAttribute("src");
+    });
+
+    /* ---- Construction des cartes ---- */
+    const titres = Array.from(document.querySelectorAll(".souvenir-titre"));
+    const navTitres = {};
+    document.querySelectorAll(".fil-conducteur a").forEach((a) => {
+        navTitres[a.getAttribute("href").slice(1)] = a.dataset.nav;
+    });
+
+    function el(tag, cls, html) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (html !== undefined) e.innerHTML = html;
+        return e;
+    }
+
+    const liste = el("main", "cartes");
+    titres[0].before(liste);
+
+    titres.forEach((titre) => {
+        const cfg = CARTES[titre.id] || {};
+
+        // toutes les sections qui suivent ce titre jusqu'au prochain titre
+        const sections = [];
+        let suivant = titre.nextElementSibling;
+        while (suivant && !suivant.classList.contains("souvenir-titre") && suivant.classList.contains("souvenir")) {
+            sections.push(suivant);
+            suivant = suivant.nextElementSibling;
+        }
+
+        const premiereImg = sections.length ? sections[0].querySelector("img") : null;
+        const coverSrc = cfg.cover
+            ? "assets/images/m/" + cfg.cover
+            : (premiereImg ? premiereImg.src : "");
+
+        const carte = el("article", "carte");
+        carte.id = "carte-" + titre.id;
+
+
+        const cover = el("div", "carte-cover");
+        const img = el("img");
+        img.src = coverSrc;
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = () => { img.onerror = null; img.src = coverSrc.replace("images/m/", "images/"); };
+        img.style.objectPosition = cfg.pos || "center";
+        cover.append(img);
+        cover.append(el("span", "carte-tag", navTitres[titre.id] || ""));
+
+        titre.classList.add("carte-titre");
+        const teaser = el("p", "carte-teaser", cfg.teaser || "");
+
+        const bouton = el("button", "carte-bouton", "Découvrir ce souvenir ↓");
+        bouton.type = "button";
+        bouton.setAttribute("aria-expanded", "false");
+
+
+        const corps = el("div", "carte-corps");
+        const interieur = el("div", "carte-corps-interieur");
+        sections.forEach((s) => interieur.append(s));
+        corps.append(interieur);
+
+        carte.append(titre, cover, teaser, bouton, corps);
+        liste.append(carte);
+
+        bouton.addEventListener("click", () => {
+            const ouvert = carte.classList.toggle("ouverte");
+            bouton.setAttribute("aria-expanded", String(ouvert));
+            bouton.textContent = ouvert ? "Refermer ce souvenir ↑" : "Découvrir ce souvenir ↓";
+
+            if (ouvert) {
+                carte.querySelectorAll("iframe[data-src]").forEach((f) => {
+                    if (!f.getAttribute("src")) f.src = f.dataset.src;
+                });
+            } else {
+                carte.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+    });
+
+    // Un lien #ancre ouvre directement la bonne carte
+    function ouvrirDepuisHash() {
+        const id = location.hash.slice(1);
+        const carte = id && document.getElementById("carte-" + id);
+        if (carte && !carte.classList.contains("ouverte")) carte.querySelector(".carte-bouton").click();
+    }
+    window.addEventListener("hashchange", ouvrirDepuisHash);
+    ouvrirDepuisHash();
+})();
+
+
+/* ==========================================================
+   VERSION ORDINATEUR (code d'origine)
+   ========================================================== */
 const souvenirs = document.querySelectorAll(".souvenir");
 
 const observer = new IntersectionObserver((entries) => {
@@ -146,3 +290,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+/* ==========================================================
+   POINTS DE NAVIGATION SUR MOBILE
+   (à coller tout à la fin de histoire.js)
+   ========================================================== */
+(function () {
+    const cartes = Array.from(document.querySelectorAll(".carte"));
+    const points = document.querySelectorAll(".fil-conducteur a");
+    if (!cartes.length || !points.length) return;   // rien à faire sur ordinateur
+
+    // Le point allumé = la carte qui est vers le haut de l'écran (là où on regarde)
+    function majPoints() {
+        const centre = window.innerHeight * 0.35;
+        let meilleure = null;
+        let dMin = Infinity;
+
+        cartes.forEach((carte) => {
+            const r = carte.getBoundingClientRect();
+            const d = centre < r.top ? r.top - centre : centre > r.bottom ? centre - r.bottom : 0;
+            if (d < dMin) { dMin = d; meilleure = carte; }
+        });
+
+        points.forEach((point) => {
+            const id = point.getAttribute("href").slice(1);
+            point.classList.toggle("actif", !!meilleure && meilleure.id === "carte-" + id);
+        });
+    }
+
+    window.addEventListener("scroll", majPoints, { passive: true });
+    majPoints();
+
+    // Un tap sur un point : on glisse jusqu'à la carte et on affiche son nom un instant
+    points.forEach((point) => {
+        point.addEventListener("click", (event) => {
+            event.preventDefault();
+            const carte = document.getElementById("carte-" + point.getAttribute("href").slice(1));
+            if (carte) carte.scrollIntoView({ behavior: "smooth", block: "start" });
+            point.classList.add("montre");
+            setTimeout(() => point.classList.remove("montre"), 1400);
+        });
+    });
+})();

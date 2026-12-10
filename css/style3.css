@@ -44,7 +44,7 @@ body {
     background-color: #f4dce830;
     border-radius: 25px;
     padding: 50px;
-    width: auto;
+    width: fit-content;
 }
 
 .debut{
@@ -58,8 +58,11 @@ body {
     display: block;
     width: 150px;
     border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    border: 6px solid #cbb5c1;
+    border-bottom-width: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     transition: transform 0.3s ease;
+    
 }
 
 .photos:hover{
@@ -148,81 +151,86 @@ body {
     }
 }
 
+/* Paragraphes à l'intérieur de la lettre */
+.texte p {
+    margin: 0 0 1.2em;
+}
+
+.texte p:last-of-type {
+    margin-bottom: 0;
+}
+
+
 @media (max-width: 780px) {
 
-    .photo{
-        height: 150px;
-        width: auto;
-        margin: 0;
-    }
-
-    .titre{
-        font-size: 2rem;
-    }
-
-    .texte{
-        font-size: 1.3rem;
-        line-height: 1.2;
-        text-align: left;
-        background-color: #f4dce830;
-        border-radius: 25px;
-        padding: 20px;
-    }
+    html, body { overflow-x: hidden; }
 
     .lettre {
-        max-width: 350px;
+        max-width: 560px;
+        padding: 56px 16px 60px;
     }
 
-    .photo1 {
-        top: 10%;
-        left: -60px;
-        width: auto;
-        transform: rotate(-10deg);
+    .titre {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin-bottom: 34px;
     }
 
-    .photo2 {
-        top: 26%;
-        right: -60px;
-        width: auto;
-        transform: rotate(10deg);
+    .texte {
+        font-size: 1.45rem;
+        line-height: 1.45;
+        border-radius: 24px;
+        padding: 26px 20px;
     }
 
-    .photo3 {
-        top: 42%;
-        left: -60px;
-        width: 100px;
+    .debut {
+        font-size: 1.5rem;
+        line-height: 1.4;
+        text-align: center;
+        margin: 0 0 20px;
+        padding: 24px 20px;
+    }
+
+    /* Les photos ne flottent plus sur les côtés : elles s'intercalent dans la lettre */
+    picture { display: contents; }
+
+    .photo {
+        position: static;
+        display: block;
+        width: 64%;
         height: auto;
-        transform: rotate(-10deg);
+        margin: 26px auto;
+        border-radius: 8px;
+        border: 6px solid #000000;
+        border-bottom-width: 22px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    .photo3:hover {
-        transform: scale(1.25) rotate(-0deg);
-    }
+    .photo1 { transform: rotate(-3deg); margin-left: 3%; margin-right: auto; }
+    .photo2 { transform: rotate(3deg);  margin-left: auto; margin-right: 3%; }
+    .photo3 { transform: rotate(-2deg); margin-left: 3%; margin-right: auto; }
+    .photo4 { transform: rotate(2deg);  margin-left: auto; margin-right: 3%; width: 82%; }
+    .photo5 { transform: rotate(-3deg); margin-left: 3%; margin-right: auto; }
+    .photo6 { transform: rotate(3deg);  margin-left: auto; margin-right: 3%; }
 
-    .photo4 {
-        top: 58%;
-        right: -60px;
-        width: 100px;
-        height: auto;
-        transform: rotate(10deg);
+    .photo:hover,
+    .photo1:hover, .photo2:hover, .photo3:hover,
+    .photo4:hover, .photo5:hover, .photo6:hover {
+        transform: none;
     }
+    .photo1:hover { transform: rotate(-3deg); }
+    .photo2:hover { transform: rotate(3deg); }
+    .photo3:hover { transform: rotate(-2deg); }
+    .photo4:hover { transform: rotate(2deg); }
+    .photo5:hover { transform: rotate(-3deg); }
+    .photo6:hover { transform: rotate(3deg); }
 
-    .photo4:hover {
-        transform: scale(1.3) rotate(0deg);
-    }
-
-    .photo5 {
-        top: 74%;
-        left: -80px;
-        width: auto;
-        transform: rotate(-10deg);
-    }
-
-    .photo6 {
-        top: 90%;
-        right: -60px;
-        width: auto;
-        transform: rotate(10deg);
+    .final {
+        max-width: 100%;
+        margin-top: 34px;
+        padding: 26px 22px;
+        font-size: 1.5rem;
+        line-height: 1.4;
     }
 
 }

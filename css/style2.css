@@ -76,6 +76,28 @@ body{
     margin-bottom: 50px;
 }
 
+.souvenir-titre {
+    margin: 15px 0 30px;
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: #f4dce8;
+    text-align: center;
+    margin: 100px 0px 75px;
+    
+}
+
+.souvenir-texte{
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    background-color: #f4dce830;
+    border-radius: 40px;
+    border: solid #f4dce879;
+    border-width: 2px;
+    width: 35%;
+    margin: 10px;
+}
+
 .histoire{
     text-align: center;
     padding: 100px 20px 30px;
@@ -94,27 +116,6 @@ body{
     letter-spacing: 3px;
     text-transform: uppercase;
     opacity: 0.6;
-}
-
-.souvenir-titre {
-    margin: 15px 0 30px;
-    font-size: 2.5rem;
-    font-weight: 500;
-    color: #f4dce8;
-    text-align: center;
-    margin: 100px 0px 75px;
-    
-}
-
-.souvenir-texte{
-    padding: 20px;
-    font-size: 1.2rem;
-    background-color: #f4dce830;
-    border-radius: 40px;
-    border: solid #f4dce879;
-    border-width: 2px;
-    width: 35%;
-    margin: 10px;
 }
 
 .galerie{
@@ -274,4 +275,244 @@ body{
 
 .video-agrandir:hover {
     transform: scale(1.1);
+}
+
+@media screen and (max-width: 768px) {
+
+    .souvenir {
+        flex-direction: column;
+        padding: 0 15px;
+    }
+
+}
+
+
+/* ==========================================================
+   VERSION MOBILE
+   ========================================================== */
+@media (max-width: 780px) {
+
+    /* ==========================================================
+       VERSION MOBILE (chargé uniquement si l'écran fait <= 780px)
+       ========================================================== */
+
+    html, body { overflow-x: hidden; }
+    .carte, .carte *, .carte *::before, .carte *::after { box-sizing: border-box; }
+    body { -webkit-tap-highlight-color: transparent; }
+
+    /* ---------- PAGE HISTOIRE (histoire.html) ---------- */
+    /* Points de navigation (à gauche de l'écran) */
+    .fil-conducteur { left: 6px; gap: 14px; z-index: 50; }
+    .fil-conducteur a { width: 8px; height: 8px; }
+    .fil-conducteur a::before {          /* zone de clic agrandie pour le doigt */
+        content: "";
+        position: absolute;
+        inset: -7px -10px;
+    }
+    .fil-conducteur a::after { left: 20px; font-size: 13px; padding: 4px 9px; }
+    .fil-conducteur a:hover { transform: none; opacity: 0.4; }
+    .fil-conducteur a:hover::after { opacity: 0; }
+    .fil-conducteur a.actif { opacity: 1; transform: scale(1.4); }
+    .fil-conducteur a.montre::after { opacity: 1; }
+
+    .histoire { padding: 56px 22px 22px; }
+    .petit { font-size: 0.85rem; letter-spacing: 2.5px; }
+    .histoire h1 { font-size: 2rem; line-height: 1.15; margin-top: 14px; }
+
+    /* Avant que le JS construise les cartes : on cache tout (évite de charger les photos) */
+    html.mobile-cartes .souvenir-titre,
+    html.mobile-cartes body > .souvenir { visibility: visible; }
+
+    /* ---------- Les cartes ---------- */
+    .cartes { --espace: max(90px, 14vh); }
+
+    .cartes {
+        display: flex;
+        flex-direction: column;
+        gap: var(--espace);
+        padding: 8px 20px 10px;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    /* Petit ornement au milieu de l'espace entre deux cartes */
+    .carte { position: relative; display: flex; flex-direction: column; }
+
+    /* Carte ouverte : le bouton "Refermer" descend sous le contenu */
+    .carte.ouverte .carte-corps { order: 1; }
+    .carte.ouverte .carte-bouton { order: 2; margin-top: 18px; }
+    .carte + .carte::before {
+        content: "—  ♥  —";
+        position: absolute;
+        left: 50%;
+        top: calc(var(--espace) / -2);
+        transform: translate(-50%, -50%);
+        white-space: pre;
+        font-size: 0.95rem;
+        letter-spacing: 3px;
+        color: #f4dce8;
+        opacity: 0.45;
+        pointer-events: none;
+    }
+
+    .carte {
+        background: #0d0c0e;
+        border: 1px solid #2c292e;
+        border-radius: 22px;
+        padding: 16px 16px 18px;
+        font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+        scroll-margin-top: 12px;
+    }
+
+    .carte-cover {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        aspect-ratio: 16 / 11;
+        background: #1a191c;
+    }
+    .carte-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 0;
+    }
+    .carte-tag {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        max-width: calc(100% - 20px);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #fff;
+        background: rgba(40, 38, 42, 0.72);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .carte-tag:empty { display: none; }
+
+    .carte .souvenir-titre,
+    .carte-titre {
+        margin: 2px 0 14px;
+        font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #fff;
+        text-align: center;
+    }
+    .carte-teaser {
+        margin: 14px 0 14px;
+        font-size: 0.95rem;
+        color: #cfcad0;
+    }
+
+    .carte-bouton {
+        width: 100%;
+        border: 0;
+        border-radius: 14px;
+        padding: 15px 12px;
+        font: inherit;
+        font-weight: 600;
+        font-size: 1rem;
+        color: #fff;
+        background: #6b4558;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.15s;
+    }
+    .carte-bouton:active { transform: scale(0.98); background: #7a5167; }
+    .carte.ouverte .carte-bouton { background: #3a2b33; }
+
+    /* ---------- Ouverture dans la carte ---------- */
+    .carte-corps {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.45s ease;
+    }
+    .carte.ouverte .carte-corps { grid-template-rows: 1fr; margin-top: 18px; }
+    .carte-corps-interieur { overflow: hidden; min-height: 0; }
+
+    .carte .souvenir {
+        display: block;
+        padding: 0;
+        margin: 0 0 22px;
+        width: 100%;
+    }
+    .carte .souvenir:last-child { margin-bottom: 0; }
+
+    .carte .souvenir-texte {
+        width: 100%;
+        margin: 0 0 14px;
+        padding: 18px 16px;
+        text-align: left;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #f1ecef;
+        background: rgba(244, 220, 232, 0.07);
+        border: 1px solid rgba(244, 220, 232, 0.22);
+        border-radius: 18px;
+    }
+
+    /* ---------- Galerie : 2 colonnes ---------- */
+    .carte .galerie {
+        display: block;
+        column-count: 2;
+        column-gap: 8px;
+    }
+    .carte .souvenir-media img,
+    .carte .souvenir-media img.large {
+        width: 100%;
+        max-height: none;
+        margin: 0 0 8px;
+        border-radius: 12px;
+        break-inside: avoid;
+        cursor: pointer;
+    }
+    .carte .souvenir-media img.large { column-span: all; }
+    .carte .souvenir-media img:hover { transform: none; filter: none; }
+
+    .carte .video-container {
+        column-span: all;
+        margin: 0 0 8px;
+        break-inside: avoid;
+    }
+    .carte .video-container iframe,
+    .carte .souvenir-media iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        border-radius: 12px;
+    }
+    .carte .souvenir-media iframe:hover { transform: none; }
+    .video-agrandir { display: none; }
+
+    /* ---------- Fin de page ---------- */
+    .cloture { font-size: 1.15rem; padding: 36px 24px 6px; line-height: 1.4; }
+    .bouton-lettre {
+        padding: 18px 28px;
+        font-size: 1.05rem;
+        margin: 14px auto 70px;
+    }
+    .bouton-lettre:hover { transform: none; }
+
+    /* ---------- Lightbox (photo en grand) ---------- */
+    .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 12px; }
+    .lightbox iframe { width: 96vw; height: 60vh; max-width: 96vw; }
+    .lightbox-fermer {
+        top: 10px;
+        right: 14px;
+        font-size: 46px;
+        line-height: 1;
+        padding: 6px 10px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .carte .souvenir-texte p { margin: 0; }
+
 }
