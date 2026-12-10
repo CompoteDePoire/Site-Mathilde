@@ -433,10 +433,18 @@ body{
     .carte-corps {
         display: grid;
         grid-template-rows: 0fr;
-        transition: grid-template-rows 0.45s ease;
+        /* Vitesse d'ouverture / fermeture : change 1.3s pour aller plus vite ou plus lentement */
+        transition: grid-template-rows 1s cubic-bezier(0.45, 0.05, 0.55, 0.95),
+                    margin-top 1s cubic-bezier(0.45, 0.05, 0.55, 0.95);
     }
     .carte.ouverte .carte-corps { grid-template-rows: 1fr; margin-top: 18px; }
-    .carte-corps-interieur { overflow: hidden; min-height: 0; }
+    .carte-corps-interieur {
+        overflow: hidden;
+        min-height: 0;
+        opacity: 0;
+        transition: opacity 0.7s ease;
+    }
+    .carte.ouverte .carte-corps-interieur { opacity: 1; transition-delay: 0.15s; }
 
     .carte .souvenir {
         display: block;
