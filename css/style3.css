@@ -111,6 +111,20 @@ body {
     transform: rotate(10deg);
 }
 
+.photo7 {
+    top: 2450px;
+    left: -280px;
+    width: 250px;
+    transform: rotate(-10deg);
+}
+
+.photo8 {
+    top: 2800px;
+    right: -280px;
+    width: 220px;
+    transform: rotate(10deg);
+}
+
 .photo1:hover {
     transform: scale(1.2) rotate(-0deg);
 }
@@ -132,6 +146,14 @@ body {
 }
 
 .photo6:hover {
+    transform: scale(1.2) rotate(0deg);
+}
+
+.photo7:hover {
+    transform: scale(1.2) rotate(-0deg);
+}
+
+.photo8:hover {
     transform: scale(1.2) rotate(0deg);
 }
 
@@ -161,7 +183,7 @@ body {
 }
 
 
-@media (max-width: 780px) {
+@media (max-width: 1800px) {
 
     html, body { overflow-x: hidden; }
 
@@ -212,10 +234,13 @@ body {
     .photo4 { transform: rotate(2deg);  margin-left: auto; margin-right: 3%; width: 82%; }
     .photo5 { transform: rotate(-3deg); margin-left: 3%; margin-right: auto; }
     .photo6 { transform: rotate(3deg);  margin-left: auto; margin-right: 3%; }
+    .photo7 { transform: rotate(-2deg); margin-left: 3%; margin-right: auto; }
+    .photo8 { transform: rotate(3deg);  margin-left: auto; margin-right: 3%; }
 
     .photo:hover,
     .photo1:hover, .photo2:hover, .photo3:hover,
-    .photo4:hover, .photo5:hover, .photo6:hover {
+    .photo4:hover, .photo5:hover, .photo6:hover,
+    .photo7:hover, .photo8:hover {
         transform: none;
     }
     .photo1:hover { transform: rotate(-3deg); }
@@ -224,6 +249,8 @@ body {
     .photo4:hover { transform: rotate(2deg); }
     .photo5:hover { transform: rotate(-3deg); }
     .photo6:hover { transform: rotate(3deg); }
+    .photo7:hover { transform: rotate(-2deg); }
+    .photo8:hover { transform: rotate(3deg); }
 
     .final {
         max-width: 100%;
@@ -233,4 +260,27 @@ body {
         line-height: 1.4;
     }
 
+}
+
+
+/* Écrans moyens (tablette, fenêtre réduite, téléphone à l'horizontale) : colonne plus large */
+@media (min-width: 781px) and (max-width: 1800px) {
+
+    .lettre {
+        max-width: 780px;
+        padding: 70px 24px 80px;
+    }
+
+    .titre { font-size: 2.6rem; }
+
+    .debut,
+    .texte,
+    .final {
+        font-size: 1.7rem;
+    }
+
+    .texte { padding: 36px 34px; }
+
+    .photo { width: 40%; }
+    .photo4 { width: 56%; }
 }

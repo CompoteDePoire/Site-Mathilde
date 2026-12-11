@@ -292,15 +292,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ==========================================================
-   POINTS DE NAVIGATION SUR MOBILE
-   (à coller tout à la fin de histoire.js)
+   POINTS DE NAVIGATION (mobile + ordinateur)
+   Un clic sur un point = la page glisse doucement jusqu'à la carte
+   (au lieu de sauter d'un coup)
    ========================================================== */
 (function () {
-    const cartes = Array.from(document.querySelectorAll(".carte"));
     const points = document.querySelectorAll(".fil-conducteur a");
-    if (!cartes.length || !points.length) return;   // rien à faire sur ordinateur
+    if (!points.length) return;
+    const cartes = Array.from(document.querySelectorAll(".carte"));
+    const surMobile = cartes.length > 0;
 
-    // Le point allumé = la carte qui est vers le haut de l'écran (là où on regarde)
+    /* ---- Glissement doux ---- */
+    // Durée : plus la distance est grande, plus le trajet est long (entre 0,7 s et 2,2 s)
+    const DUREE_MIN = 700;      // en millisecondes
+    const DUREE_MAX = 2200;
+    let animation = null;
+
+    function arreter() {
+        if (animation) { cancelAnimationFrame(animation); animation = null; }
+    }
+
+    function glisserVers(cible) {
+        arreter();
+        const depart = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const arrivee = Math.max(0, Math.min(cible, maxScroll));
+        const distance = arrivee - depart;
+        if (Math.abs(distance) < 2) return;
+
+        const duree = Math.min(DUREE_MAX, DUREE_MIN + Math.abs(distance) * 0.35);
+        const debut = performance.now();
+        // démarre doucement, accélère, puis ralentit à l'arrivée
+        const adoucir = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+        function pas(maintenant) {
+            const t = Math.min(1, (maintenant - debut) / duree);
+            window.scrollTo({ top: depart + distance * adoucir(t), behavior: "instant" });
+            animation = t < 1 ? requestAnimationFrame(pas) : null;
+        }
+        animation = requestAnimationFrame(pas);
+    }
+
+    // Si on touche l'écran ou la molette pendant le trajet, on reprend la main
+    ["wheel", "touchstart", "keydown"].forEach((evenement) => {
+        window.addEventListener(evenement, arreter, { passive: true });
+    });
+
+    /* ---- Point allumé (mobile) : la carte qui est vers le haut de l'écran ---- */
     function majPoints() {
         const centre = window.innerHeight * 0.35;
         let meilleure = null;
@@ -318,15 +356,21 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    window.addEventListener("scroll", majPoints, { passive: true });
-    majPoints();
+    if (surMobile) {
+        window.addEventListener("scroll", majPoints, { passive: true });
+        majPoints();
+    }
 
-    // Un tap sur un point : on glisse jusqu'à la carte et on affiche son nom un instant
+    /* ---- Clic sur un point ---- */
     points.forEach((point) => {
         point.addEventListener("click", (event) => {
             event.preventDefault();
-            const carte = document.getElementById("carte-" + point.getAttribute("href").slice(1));
-            if (carte) carte.scrollIntoView({ behavior: "smooth", block: "start" });
+            const id = point.getAttribute("href").slice(1);
+            const cible = surMobile ? document.getElementById("carte-" + id) : document.getElementById(id);
+            if (cible) {
+                const marge = surMobile ? 12 : 80;   // espace laissé au-dessus de la cible
+                glisserVers(cible.getBoundingClientRect().top + window.scrollY - marge);
+            }
             point.classList.add("montre");
             setTimeout(() => point.classList.remove("montre"), 1400);
         });
