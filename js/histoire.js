@@ -6,7 +6,8 @@
    - Utilise des photos allégées (assets/images/m/) pour aller vite
    ========================================================== */
 (function () {
-    const ecranMobile = window.matchMedia("(max-width: 780px)");
+    // Cartes sur tous les écrans. Pour les limiter au téléphone : mets 780px à la place de 99999px (et dans style2.css)
+    const ecranMobile = window.matchMedia("(max-width: 99999px)");
     // Si on change de taille d'écran (ex: mode téléphone du navigateur), on recharge la page
     ecranMobile.addEventListener("change", () => location.reload());
     if (!ecranMobile.matches) return;

@@ -288,19 +288,11 @@ body{
 
 
 /* ==========================================================
-   VERSION MOBILE
+   TÉLÉPHONE (écran de 780px ou moins)
+   Réglages de la page : points de navigation, titre, fin de page
    ========================================================== */
 @media (max-width: 780px) {
 
-    /* ==========================================================
-       VERSION MOBILE (chargé uniquement si l'écran fait <= 780px)
-       ========================================================== */
-
-    html, body { overflow-x: hidden; }
-    .carte, .carte *, .carte *::before, .carte *::after { box-sizing: border-box; }
-    body { -webkit-tap-highlight-color: transparent; }
-
-    /* ---------- PAGE HISTOIRE (histoire.html) ---------- */
     /* Points de navigation (à gauche de l'écran) */
     .fil-conducteur { left: 6px; gap: 14px; z-index: 50; }
     .fil-conducteur a { width: 8px; height: 8px; }
@@ -319,6 +311,36 @@ body{
     .petit { font-size: 0.85rem; letter-spacing: 2.5px; }
     .histoire h1 { font-size: 2rem; line-height: 1.15; margin-top: 14px; }
 
+    /* ---------- Fin de page ---------- */
+    .cloture { font-size: 1.15rem; padding: 36px 24px 6px; line-height: 1.4; }
+    .bouton-lettre {
+        padding: 18px 28px;
+        font-size: 1.05rem;
+        margin: 14px auto 70px;
+    }
+    .bouton-lettre:hover { transform: none; }
+
+}
+
+
+/* ==========================================================
+   CARTES "Aperçu du souvenir"
+   Les cartes s'affichent sur tous les écrans.
+   Pour les garder seulement sur téléphone : remplace 99999px par 780px
+   ici ET dans histoire.js (ligne "ecranMobile").
+   ========================================================== */
+@media (max-width: 99999px) {
+
+
+    /* ==========================================================
+       VERSION MOBILE (chargé uniquement si l'écran fait <= 780px)
+       ========================================================== */
+
+    html, body { overflow-x: hidden; }
+    .carte, .carte *, .carte *::before, .carte *::after { box-sizing: border-box; }
+    body { -webkit-tap-highlight-color: transparent; }
+
+    /* ---------- PAGE HISTOIRE (histoire.html) ---------- */
     /* Avant que le JS construise les cartes : on cache tout (évite de charger les photos) */
     html.mobile-cartes .souvenir-titre,
     html.mobile-cartes body > .souvenir { visibility: visible; }
@@ -500,15 +522,6 @@ body{
     .carte .souvenir-media iframe:hover { transform: none; }
     .video-agrandir { display: none; }
 
-    /* ---------- Fin de page ---------- */
-    .cloture { font-size: 1.15rem; padding: 36px 24px 6px; line-height: 1.4; }
-    .bouton-lettre {
-        padding: 18px 28px;
-        font-size: 1.05rem;
-        margin: 14px auto 70px;
-    }
-    .bouton-lettre:hover { transform: none; }
-
     /* ---------- Lightbox (photo en grand) ---------- */
     .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 12px; }
     .lightbox iframe { width: 96vw; height: 60vh; max-width: 96vw; }
@@ -522,5 +535,40 @@ body{
     }
 
     .carte .souvenir-texte p { margin: 0; }
+
+}
+
+
+/* ==========================================================
+   CARTES sur grand écran (ordinateur) : colonne plus large,
+   texte plus grand
+   ========================================================== */
+@media (min-width: 1100px) {
+
+    .cartes {
+        --espace: max(110px, 15vh);
+        max-width: 760px;
+        padding: 8px 20px 10px;
+    }
+
+    .carte { padding: 24px 24px 26px; border-radius: 26px; }
+    .carte-cover { aspect-ratio: 16 / 9; }
+    .carte .souvenir-titre,
+    .carte-titre { font-size: 1.6rem; margin-bottom: 18px; }
+    .carte-teaser { font-size: 1.05rem; }
+    .carte-bouton { padding: 17px 12px; font-size: 1.05rem; cursor: pointer; }
+    .carte-bouton:hover { background: #7a5167; }
+    .carte.ouverte .carte-bouton:hover { background: #4a3841; }
+
+    .carte .souvenir-texte { font-size: 1.15rem; padding: 26px 28px; }
+
+    .carte .galerie { column-gap: 12px; }
+    .carte .souvenir-media img,
+    .carte .souvenir-media img.large { margin-bottom: 12px; }
+    .carte .souvenir-media img:hover { transform: scale(1.02); filter: brightness(1.08); }
+    .carte .souvenir-media img { transition: transform 0.3s ease, filter 0.3s ease; }
+
+    .carte .video-container iframe,
+    .carte .souvenir-media iframe { aspect-ratio: 16 / 9; }
 
 }
