@@ -546,13 +546,31 @@ body{
 @media (min-width: 1100px) {
 
     .cartes {
-        --espace: max(110px, 15vh);
-        max-width: 760px;
+        --espace: max(120px, 16vh);
+        max-width: 1100px;
         padding: 8px 20px 10px;
+        align-items: center;
     }
 
-    .carte { padding: 24px 24px 26px; border-radius: 26px; }
-    .carte-cover { aspect-ratio: 16 / 9; }
+    /* ---------- Petit ornement entre les cartes : ICI pour changer taille et couleur ---------- */
+    .carte + .carte::before {
+        font-size: 1.8rem;        /* taille du symbole */
+        letter-spacing: 10px;     /* espace entre les traits et le symbole */
+        color: #ff0000;           /* couleur (ex : #ffffff, #d9a5c0, #c9a0dc) */
+        opacity: 0.6;             /* 1 = bien visible, 0.3 = très discret */
+    }
+
+    /* ---------- La carte : étroite fermée, elle s'élargit à l'ouverture ---------- */
+    .carte {
+        width: 100%;
+        max-width: 760px;
+        padding: 24px 24px 26px;
+        border-radius: 26px;
+        transition: max-width 1s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    .carte.ouverte { max-width: 1100px; }   /* largeur de la carte ouverte */
+
+    .carte-cover { aspect-ratio: 21 / 9; }
     .carte .souvenir-titre,
     .carte-titre { font-size: 1.6rem; margin-bottom: 18px; }
     .carte-teaser { font-size: 1.05rem; }
@@ -560,7 +578,29 @@ body{
     .carte-bouton:hover { background: #7a5167; }
     .carte.ouverte .carte-bouton:hover { background: #4a3841; }
 
-    .carte .souvenir-texte { font-size: 1.15rem; padding: 26px 28px; }
+    /* ---------- Intérieur ouvert : texte d'un côté, photos de l'autre ---------- */
+    .carte .souvenir {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 32px;
+        align-items: start;
+        margin: 0 0 44px;
+    }
+    .carte .souvenir:last-child { margin-bottom: 0; }
+
+    .carte .souvenir-texte {
+        margin: 0;
+        font-size: 1.15rem;
+        padding: 28px 30px;
+    }
+
+    /* Les sections se répondent : texte à gauche, puis texte à droite... */
+    .carte .souvenir:nth-child(even) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .carte .souvenir:nth-child(even) .souvenir-texte { order: 2; }
+    .carte .souvenir:nth-child(even) .souvenir-media { order: 1; }
+
+    /* Une section sans texte : la galerie prend toute la largeur */
+    .carte .souvenir-media:only-child { grid-column: 1 / -1; }
 
     .carte .galerie { column-gap: 12px; }
     .carte .souvenir-media img,
