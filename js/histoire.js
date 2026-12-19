@@ -22,8 +22,8 @@
         dijon:         { cover: "premiere3.jpg",   teaser: "Le début de notre histoire",               pos: "center 15%" },
         chateau:       { cover: "chateau5.jpg",    teaser: "Quelle balade n'empêche",                  pos: "center 30%" },
         concert:       { cover: "concert1.jpg",    teaser: "Le magnifique concert",                    pos: "center 30%" },
-        europapark:    { cover: "europa2.jpg",     teaser: "Le fun… et la mort absolue",              pos: "center 30%" },
-        anniversaires: { cover: "anniv1.jpg",      teaser: "Le 10 mai, c'est toi",                   pos: "center 25%" },
+        europapark:    { cover: "europa1.jpg",     teaser: "Le fun… et la mort absolue",               pos: "center 40%" },
+        anniversaires: { cover: "anniv1.jpg",      teaser: "Le 10 mai, c'est toi",                     pos: "center 25%" },
         photo:         { cover: "photo3.jpg",      teaser: "Celle qu'on a tant galéré à prendre x)",   pos: "center" },
         quotidien:     { cover: "BK1.jpg",         teaser: "Nos petits moments de tous les jours",     pos: "center 10%" },
         selfies:       { cover: "selfie3.jpg",     teaser: "Tes sourires, ton visage, ta beauté",      pos: "center" },
@@ -376,4 +376,36 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => point.classList.remove("montre"), 1400);
         });
     });
+})();
+
+
+/* ==========================================================
+   SUR ORDINATEUR : LE TEXTE SUIT LE CENTRE DE L'ÉCRAN
+   Dans une carte ouverte, le texte reste à sa place au début ;
+   quand le centre de l'écran arrive sur lui, il se met à suivre
+   pendant qu'on descend dans les photos.
+   (Si le texte est plus grand que l'écran, on suit sa fin pour pouvoir tout lire.)
+   ========================================================== */
+(function () {
+    const grandEcran = window.matchMedia("(min-width: 1100px)");
+    const MARGE = 24;   // espace laissé en haut et en bas de l'écran
+
+    function regler(texte) {
+        if (!grandEcran.matches) { texte.style.top = ""; return; }
+        const h = texte.offsetHeight;
+        const H = window.innerHeight;
+        const top = h <= H - 2 * MARGE ? (H - h) / 2 : H - h - MARGE;
+        texte.style.top = Math.round(top) + "px";
+    }
+
+    const textes = document.querySelectorAll(".carte .souvenir-texte");
+    if (!textes.length) return;
+
+    // se met à jour tout seul quand la taille du texte change (ouverture de la carte, redimensionnement)
+    const observateur = new ResizeObserver((entrees) => entrees.forEach((e) => regler(e.target)));
+    textes.forEach((texte) => { observateur.observe(texte); regler(texte); });
+
+    const toutRegler = () => textes.forEach(regler);
+    window.addEventListener("resize", toutRegler);
+    grandEcran.addEventListener("change", toutRegler);
 })();

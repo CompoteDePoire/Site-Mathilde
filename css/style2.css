@@ -336,7 +336,7 @@ body{
        VERSION MOBILE (chargé uniquement si l'écran fait <= 780px)
        ========================================================== */
 
-    html, body { overflow-x: hidden; }
+    html, body { overflow-x: hidden; overflow-x: clip; }
     .carte, .carte *, .carte *::before, .carte *::after { box-sizing: border-box; }
     body { -webkit-tap-highlight-color: transparent; }
 
@@ -592,7 +592,12 @@ body{
         margin: 0;
         font-size: 1.15rem;
         padding: 28px 30px;
+        position: sticky;   /* le texte suit l'écran quand on descend (la position exacte est réglée dans histoire.js) */
+        top: 24px;
     }
+
+    /* "clip" au lieu de "hidden" : sinon le texte ne pourrait pas suivre l'écran */
+    .carte-corps-interieur { overflow: clip; }
 
     /* Les sections se répondent : texte à gauche, puis texte à droite... */
     .carte .souvenir:nth-child(even) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
