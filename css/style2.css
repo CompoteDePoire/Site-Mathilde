@@ -7,20 +7,20 @@ body{
 
 .fil-conducteur {
     position: fixed;
-    left: 10px;
+    left: 26px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 22px;
     z-index: 1000;
 }
 
 .fil-conducteur a {
     position: relative;
 
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
 
     background-color: #f4dce8;
@@ -33,7 +33,7 @@ body{
     content: attr(data-nav);
 
     position: absolute;
-    left: 25px;
+    left: 32px;
     top: 50%;
 
     transform: translateY(-50%);
@@ -547,7 +547,7 @@ body{
 
     .cartes {
         --espace: max(120px, 16vh);
-        max-width: 1100px;
+        max-width: 1300px;
         padding: 8px 20px 10px;
         align-items: center;
     }
@@ -568,13 +568,27 @@ body{
         border-radius: 26px;
         transition: max-width 1s cubic-bezier(0.45, 0.05, 0.55, 0.95);
     }
-    .carte.ouverte { max-width: 1100px; }   /* largeur de la carte ouverte */
+    .carte.ouverte { max-width: 1300px; }   /* largeur de la carte ouverte */
 
-    .carte-cover { aspect-ratio: 21 / 9; }
+    /* La photo d'affiche garde la taille qu'elle avait dans la carte de 1100px */
+    .carte-cover {
+        aspect-ratio: 21 / 9;
+        width: 100%;
+        max-width: 1052px;
+        align-self: center;
+    }
+    .carte-teaser { width: 100%; max-width: 1052px; align-self: center; }
     .carte .souvenir-titre,
     .carte-titre { font-size: 1.6rem; margin-bottom: 18px; }
     .carte-teaser { font-size: 1.05rem; }
-    .carte-bouton { padding: 17px 12px; font-size: 1.05rem; cursor: pointer; }
+    .carte-bouton {
+        width: 100%;
+        max-width: 712px;        /* largeur du bouton (identique carte fermée / ouverte) */
+        align-self: center;
+        padding: 17px 12px;
+        font-size: 1.05rem;
+        cursor: pointer;
+    }
     .carte-bouton:hover { background: #7a5167; }
     .carte.ouverte .carte-bouton:hover { background: #4a3841; }
 

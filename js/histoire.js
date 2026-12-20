@@ -20,14 +20,14 @@
     const CARTES = {
         rencontre:     { cover: "jura1.jpg",       teaser: "Là où tout a commencé…",                   pos: "center" },
         dijon:         { cover: "premiere3.jpg",   teaser: "Le début de notre histoire",               pos: "center 15%" },
-        chateau:       { cover: "chateau5.jpg",    teaser: "Quelle balade n'empêche",                  pos: "center 30%" },
+        chateau:       { cover: "chateau5.jpg",    teaser: "Quelle balade n'empêche",                  pos: "center 25%" },
         concert:       { cover: "concert1.jpg",    teaser: "Le magnifique concert",                    pos: "center 30%" },
-        europapark:    { cover: "europa1.jpg",     teaser: "Le fun… et la mort absolue",               pos: "center 40%" },
-        anniversaires: { cover: "anniv1.jpg",      teaser: "Le 10 mai, c'est toi",                     pos: "center 25%" },
-        photo:         { cover: "photo3.jpg",      teaser: "Celle qu'on a tant galéré à prendre x)",   pos: "center" },
+        europapark:    { cover: "europa1.jpg",     teaser: "Le fun… et la mort absolue",               pos: "center 50%" },
+        anniversaires: { cover: "anniv1.jpg",      teaser: "Le 10 mai, c'est toi",                     pos: "center 20%" },
+        photo:         { cover: "photo3.jpg",      teaser: "Celle qu'on a tant galéré à prendre x)",   pos: "center 60%" },
         quotidien:     { cover: "BK1.jpg",         teaser: "Nos petits moments de tous les jours",     pos: "center 10%" },
-        selfies:       { cover: "selfie3.jpg",     teaser: "Tes sourires, ton visage, ta beauté",      pos: "center" },
-        preferer:      { cover: "magnifique2.jpg", teaser: "Celles que je garde au fond du cœur.",     pos: "center" }
+        selfies:       { cover: "selfie3.jpg",     teaser: "Tes sourires, ton visage, ta beauté",      pos: "center 10%" },
+        preferer:      { cover: "magnifique2.jpg", teaser: "Celles que je garde au fond du cœur.",     pos: "center 20%" }
     };
 
     /* ---- Photos allégées ---- */
